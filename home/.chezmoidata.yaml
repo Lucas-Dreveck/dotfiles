@@ -50,6 +50,7 @@ uv:
     common: []
     personal: []
     work:
+        - bandit
         - black
         - djlint
         - flake8

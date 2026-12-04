@@ -31,6 +31,11 @@ pythonlint() {
     djlint "$dir" --profile=django --ignore "H006" >> lint_logs/djlint.log 2>&1;
   done
 
+  echo "🛡️ Running bandit...";
+  bandit -r . -q \
+    -x "./.venv,./tests,./node_modules,./.claude" \
+    > lint_logs/bandit.log 2>&1;
+
   echo "🐳 Running hadolint...";
   find . -type f \( -iname "dockerfile" -o -iname "Dockerfile" \) -not -path "./.venv/*" \
     -exec hadolint {} \; > lint_logs/hadolint.log 2>&1;
