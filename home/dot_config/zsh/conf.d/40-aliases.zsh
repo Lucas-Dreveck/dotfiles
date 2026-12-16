@@ -80,3 +80,7 @@ alias dv='docker volume'
 alias dvls='docker volume ls'
 
 alias dexec='docker exec -it'
+
+if [[ "$TERM" == "xterm-kitty" ]]; then
+    alias ssh="kitten ssh"
+fi
